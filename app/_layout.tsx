@@ -1,24 +1,75 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Stack } from "expo-router/stack";
+import { StatusBar } from "expo-status-bar";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    <>
+      <Stack
+        screenOptions={{
+          headerBackButtonDisplayMode: "minimal",
+        }}
+      >
+        <Stack.Screen
+          name="index"
+          options={{
+            title: "Projects",
+            headerLargeTitle: true,
+          }}
+        />
+        <Stack.Screen
+          name="project/[id]"
+          options={{
+            title: "",
+          }}
+        />
+        <Stack.Screen
+          name="idea/[id]"
+          options={{
+            title: "Idea",
+          }}
+        />
+        <Stack.Screen
+          name="new-project"
+          options={{
+            presentation: "formSheet",
+            sheetAllowedDetents: [0.35],
+            sheetGrabberVisible: true,
+            headerShown: false,
+            contentStyle: { backgroundColor: "transparent" },
+          }}
+        />
+        <Stack.Screen
+          name="new-idea"
+          options={{
+            presentation: "formSheet",
+            sheetAllowedDetents: [0.5],
+            sheetGrabberVisible: true,
+            headerShown: false,
+            contentStyle: { backgroundColor: "transparent" },
+          }}
+        />
+        <Stack.Screen
+          name="new-status"
+          options={{
+            presentation: "formSheet",
+            sheetAllowedDetents: [0.55],
+            sheetGrabberVisible: true,
+            headerShown: false,
+            contentStyle: { backgroundColor: "transparent" },
+          }}
+        />
+        <Stack.Screen
+          name="reorder-statuses"
+          options={{
+            presentation: "formSheet",
+            sheetAllowedDetents: [0.6],
+            sheetGrabberVisible: true,
+            headerShown: false,
+            contentStyle: { backgroundColor: "transparent" },
+          }}
+        />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+      <StatusBar style="dark" />
+    </>
   );
 }
